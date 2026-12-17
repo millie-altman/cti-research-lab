@@ -280,7 +280,7 @@ ATT&CK Navigator layer constructed to visualize validated detection coverage aga
 | MITRE ATT&CK — APT29 T1053.005 | ![T1053](./images/day6-mitre-apt29-t1053-osint.png) |
 | Wazuh — Rule 100050 forensic telemetry | ![Forensic](./images/day6-wazuh-forensic-clues.png) |
 
-Full documentation: [`docs/Day6_Adversary_Profiling_OSINT.md`](./docs/day6-adversary-profiling_OSINT.md)
+Full documentation: [`docs/Day6_Adversary_Profiling_OSINT.md`](./docs/day6-adversary-profiling-OSINT.md)
 
 ---
 
@@ -292,6 +292,9 @@ Full documentation: [`docs/Day6_Adversary_Profiling_OSINT.md`](./docs/day6-adver
 | Scheduled Task Persistence | T1053.005 | Yes | Sysmon EID 1 — schtasks.exe process tree |
 | PowerShell Execution | T1059.001 | Yes | Custom Rule 100050 — Level 12 |
 | File Integrity Violation | T1565 | Yes | Wazuh FIM — real-time |
+| LSASS Memory Dump | T1003.001 | Yes* | Wazuh Rule 92900 — requires custom Sysmon EID 10 config |
+
+*Not detected in the default configuration. See [Exercise 4.1](./docs/day7-credential-access-t1003.md).
 
 ---
 
@@ -300,7 +303,7 @@ Full documentation: [`docs/Day6_Adversary_Profiling_OSINT.md`](./docs/day6-adver
 A Python script developed during lab operations to automate AbuseIPDB reputation lookups against suspicious IPs observed in SIEM alerts.
 
 ```bash
-python3 ip_enrich.py 1.0.164.165
+python3 ip-enrich.py 1.0.164.165
 
 [+] Results for 1.0.164.165:
     - Score: 100/100
@@ -317,7 +320,6 @@ Hosted in: [`python-security-tools`](https://github.com/millie-altman/python-sec
 | Exercise | ATT&CK Technique | Research Question |
 |---|---|---|
 | LOTL built-in tool chains | T1218, T1047 | Which native Windows utilities generate detectable Sysmon telemetry without custom rules? |
-| Credential dumping | T1003 | Does Wazuh detect LSASS access in a default configuration? |
 | C2 traffic emulation | T1071 | What does Cobalt Strike beacon traffic produce in Sysmon EID 3? |
 | Volt Typhoon LOTL simulation | T1059.001, T1016, T1047 | Can the lab detect documented Volt Typhoon built-in tool usage chains? |
 

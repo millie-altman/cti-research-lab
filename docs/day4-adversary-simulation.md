@@ -8,7 +8,7 @@ To simulate realistic threats, I deployed Red Canary's **Invoke-AtomicRedTeam** 
 
 * **Execution Policy Bypass:** `Set-ExecutionPolicy Bypass -Scope Process -Force`
 * **Library Integration:** Scripted the manual extraction and structural alignment of the 122MB atomics library directly into `C:\AtomicRedTeam\atomics\`.
-* ![PowerShell Installation Script](../images/Day4_Adversary_Images/atomic-execution.png)
+* ![PowerShell Installation Script](../images/day4-atomic-execution.png)
 
 ### **2. Attack Execution: Persistence (MITRE ATT&CK T1053.005)**
 Attackers frequently use scheduled tasks to maintain access to a compromised host across system reboots. I simulated this behavior by launching an Atomic test targeting **Technique T1053.005**.
@@ -17,7 +17,7 @@ Attackers frequently use scheduled tasks to maintain access to a compromised hos
 * **Host Impact:** Successfully forced the creation of two persistent tasks: `T1053_005_OnLogon` and `T1053_005_OnStartup`.
 
 **Evidence**
-* ![Atomic Scheduled Task](../images/Day4_Adversary_Images/atomic-task-start.png)
+* ![Atomic Scheduled Task](../images/day4-atomic-task-start.png)
 
 ### **3. Blue Team Forensic Analysis**
 Pivoting to the **Wazuh SIEM Dashboard**, I conducted a manual threat hunt focused on the last 15 minutes of event logs to track down the telemetry footprint.
@@ -28,11 +28,11 @@ Pivoting to the **Wazuh SIEM Dashboard**, I conducted a manual threat hunt focus
   * **`data.win.eventdata.commandLine`**: Captured the exact arguments used to register the backdoor tasks.
 
 **Evidence**
-* ![Wazuh JSON Payload](../images/Day4_Adversary_Images/wazuh-json-payload.png)
+* ![Wazuh JSON Payload](../images/day4-wazuh-json-payload.png)
 
 ### **4. Remediation & Incident Response**
 Following standard incident response procedures, the simulated threat was evicted from the host using the framework's native cleanup functions, returning the workstation to a verified baseline.
 * **Cleanup Command:** `Invoke-AtomicTest T1053.005 -TestNumbers 1 -Cleanup`
 
 **Evidence**
-* ![Atomic Cleanup](../images/Day4_Adversary_Images/atomic-task-cleanup.png)
+* ![Atomic Cleanup](../images/day4-atomic-task-cleanup.png)

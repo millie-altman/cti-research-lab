@@ -33,7 +33,7 @@ rundll32.exe C:\windows\system32\comsvcs.dll, MiniDump 664 C:\Windows\Temp\lsass
 
 | Evidence | |
 |---|---|
-| LSASS PID confirmed (664) and dump command executed | ![Attack Execution](./images/t1003-lsass-dump-execution.png) |
+| LSASS PID confirmed (664) and dump command executed | ![Attack Execution](../images/t1003-lsass-dump-execution.png) |
 
 ---
 
@@ -51,8 +51,8 @@ Searched twice across different time windows — both returned no results.
 
 | Evidence | |
 |---|---|
-| Wazuh query — no results, first search | ![Blind Spot 1](./images/t1003-lsass-blind-spot-1.png) |
-| Wazuh query — no results, 24-hour window | ![Blind Spot 2](./images/t1003-lsass-blind-spot-2.png) |
+| Wazuh query — no results, first search | ![Blind Spot 1](../images/t1003-lsass-blind-spot-1.png) |
+| Wazuh query — no results, 24-hour window | ![Blind Spot 2](../images/t1003-lsass-blind-spot-2.png) |
 
 ### Local Telemetry Validation
 
@@ -64,8 +64,8 @@ Sysmon's default configuration does not capture EID 10 (`ProcessAccess`) events;
 
 | Evidence | |
 |---|---|
-| Event Viewer — Sysmon operational, EID 255 errors and EID 5 events visible | ![Event Viewer 1](./images/t1003-event-viewer-sysmon-running.png) |
-| Event Viewer — EID 5 process termination events from June 5 confirming active telemetry | ![Event Viewer 2](./images/t1003-event-viewer-process-terminated.png) |
+| Event Viewer — Sysmon operational, EID 255 errors and EID 5 events visible | ![Event Viewer 1](../images/t1003-event-viewer-process-running.png) |
+| Event Viewer — EID 5 process termination events from June 5 confirming active telemetry | ![Event Viewer 2](../images/t1003-event-viewer-process-terminated.png) |
 
 **Root cause:** Sysmon's default configuration monitors process creation (EID 1) and network connections (EID 3) but does not monitor process memory access (EID 10) without explicit configuration. LSASS credential dumping is invisible without a `ProcessAccess` rule targeting `lsass.exe`.
 
@@ -93,7 +93,7 @@ Wrote `lsass-watch.xml` to capture all `ProcessAccess` events where `lsass.exe` 
 
 | Evidence | |
 |---|---|
-| `lsass-watch.xml` in Notepad | ![Sysmon XML](./images/t1003-sysmon-lsass-watch-xml.png) |
+| `lsass-watch.xml` in Notepad | ![Sysmon XML](../images/t1003-sysmon-lsass-watch-xml.png) |
 
 ### Step 2 — Configuration Troubleshooting
 
@@ -101,7 +101,7 @@ Encountered errors during the first load attempts. Sysmon could not find `sysmon
 
 | Evidence | |
 |---|---|
-| Sysmon config errors — wrong filename and already-registered conflict | ![Config Error](./images/t1003-sysmon-config-error.png) |
+| Sysmon config errors — wrong filename and already-registered conflict | ![Config Error](../images/t1003-sysmon-config-error.png) |
 
 ### Step 3 — Configuration Successfully Applied + Attack Re-Executed
 
@@ -114,7 +114,7 @@ rundll32.exe C:\windows\system32\comsvcs.dll, MiniDump 664 C:\Windows\Temp\lsass
 
 | Evidence | |
 |---|---|
-| Sysmon config validated and updated — attack immediately re-executed | ![Config Loaded + Attack](./images/t1003-sysmon-config-loaded-attack-rerun.png) |
+| Sysmon config validated and updated — attack immediately re-executed | ![Config Loaded + Attack](../images/t1003-sysmon-config-loaded-attack-rerun.png) |
 
 ### Step 4 — Wazuh Agent Pipeline Update
 
@@ -127,8 +127,8 @@ Start-Service -Name "Wazuh"
 
 | Evidence | |
 |---|---|
-| ossec.conf — Sysmon Operational channel in localfile block | ![ossec.conf](./images/t1003-ossec-conf-update.png) |
-| Wazuh agent stop and start | ![Agent Restart](./images/t1003-wazuh-agent-restart.png) |
+| ossec.conf — Sysmon Operational channel in localfile block | ![ossec.conf](../images/t1003-ossec-conf-update.png) |
+| Wazuh agent stop and start | ![Agent Restart](../images/t1003-wazuh-agent-restart.png) |
 
 ---
 
@@ -147,8 +147,8 @@ Rule 92900 detail confirmed:
 
 | Evidence | |
 |---|---|
-| Wazuh Threat Hunting — Rule 92900 firing, Level 12, top of results | ![Rule Firing](./images/t1003-wazuh-rule-92900-firing.png) |
-| Wazuh Rule 92900 detail — EID 10, PCRE2, MITRE Credential Access | ![Rule Detail](./images/t1003-wazuh-rule-92900-detail.png) |
+| Wazuh Threat Hunting — Rule 92900 firing, Level 12, top of results | ![Rule Firing](../images/t1003-wazuh-rule-92900-firing.png) |
+| Wazuh Rule 92900 detail — EID 10, PCRE2, MITRE Credential Access | ![Rule Detail](../images/t1003-wazuh-rule-92900-detail.png) |
 
 ---
 
