@@ -37,7 +37,7 @@ Following structural testing, I engineered a high-severity custom detection rule
 ```
 
 **Evidence** 
-![Final Optimized Detection Rule](../images/day5-local-rules-config)
+![Final Optimized Detection Rule](../images/day5-local-rules-config.png)
 
 ---
 
