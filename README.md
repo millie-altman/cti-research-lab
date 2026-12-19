@@ -1,5 +1,7 @@
 # CTI Research Lab
 
+> 📖 **Write-ups on Cyber Grad Chronicles:** [CTI Research Lab](https://cybergradchronicles.com/research/cti-research-lab) · [Engineering Journal](https://cybergradchronicles.com/research/cti-lab-engineering-journal)
+
 **Analyst:** Millie Altman 
 
 ![Purple Team](https://img.shields.io/badge/Focus-Purple%20Team%20Research-darkred)
